@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gudang Saya — Manajemen Stok</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="sidebar-backdrop"></div>
+
+    <aside id="sidebar">
+        <header>
+            <div><strong>Gudang Saya</strong><small>Sembako Workspace</small></div>
+            <button type="button" id="btn-close-menu">&times;</button>
+        </header>
+        <nav>
+            <button type="button" class="active" data-page="dashboard"><i class="icon-dashboard"></i>Dashboard</button>
+            <button type="button" data-page="stok"><i class="icon-stok"></i>Stok Barang</button>
+            <button type="button" data-page="riwayat"><i class="icon-riwayat"></i>Riwayat</button>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <button type="button" id="btn-menu"><i class="icon-menu"></i></button>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+        </header>
+
+        <section id="page-dashboard" class="active">
+            <div class="toolbar">
+                <div id="dash-range-group">
+                    <button type="button" class="active" data-range="today">Hari Ini</button>
+                    <button type="button" data-range="7d">7 Hari</button>
+                    <button type="button" data-range="30d">30 Hari</button>
+                </div>
+                <button type="button" data-action="open-export"><i class="icon-export"></i>Export Data</button>
+            </div>
+            <div class="kpi-grid">
+                <article><span>Total Unit Stok</span><b id="kpi-total-stok">—</b><small>Total unit tersedia</small>
+                </article>
+                <article><span>Barang Keluar</span><b id="kpi-barang-keluar">—</b><small id="kpi-keluar-sub">Hari
+                        Ini</small></article>
+                <article><span>Stok Menipis</span><b id="kpi-stok-menipis">—</b><small>Barang dengan stok ≤ 10</small>
+                </article>
+                <article><span>Total Nilai Stok</span><b id="kpi-total-nilai">—</b><small>Akumulasi stok × harga</small>
+                </article>
+            </div>
+            <div class="chart-grid">
+                <article>
+                    <h2>Barang Keluar</h2><small id="chart-keluar-sub">hari ini</small>
+                    <div id="chart-keluar-wrap"><canvas id="chart-keluar"></canvas></div>
+                </article>
+                <article>
+                    <h2>Barang Masuk</h2><small id="chart-masuk-sub">hari ini</small>
+                    <div id="chart-masuk-wrap"><canvas id="chart-masuk"></canvas></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="page-stok">
+            <div class="toolbar">
+                <label class="search-box"><i class="icon-search"></i><input id="stok-search" type="search"
+                        placeholder="Cari nama barang..."></label>
+                <div>
+                    <button type="button" data-action="open-export"><i class="icon-export"></i>Export Data</button>
+                    <button type="button" id="btn-add-barang">+ Tambah Barang</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Barang</th>
+                            <th>Stok</th>
+                            <th>Harga</th>
+                            <th>Nilai Stok</th>
+                            <th>Status</th>
+                            <th>Diperbarui</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stok-tbody">
+                        <tr>
+                            <td colspan="7">Memuat data barang...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <footer><span id="stok-count">0 barang</span>
+                    <div id="stok-pagination"></div>
+                </footer>
+            </div>
+        </section>
+
+        <section id="page-riwayat">
+            <div class="toolbar">
+                <div>
+                    <label class="search-box"><i class="icon-search"></i><input id="riwayat-search" type="search"
+                            placeholder="Cari barang atau keterangan..."></label>
+                    <div id="riwayat-range-group">
+                        <button type="button" class="active" data-range="today">Hari Ini</button>
+                        <button type="button" data-range="7d">7 Hari</button>
+                        <button type="button" data-range="30d">30 Hari</button>
+                        <button type="button" data-range="all">Semua</button>
+                    </div>
+                    <select id="riwayat-tipe">
+                        <option value="all">Semua Tipe</option>
+                        <option value="masuk">Barang Masuk</option>
+                        <option value="keluar">Barang Keluar</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="button" data-action="open-export"><i class="icon-export"></i>Export Data</button>
+                    <button type="button" id="btn-add-riwayat">+ Catat Transaksi</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Nama Barang</th>
+                            <th>Tipe</th>
+                            <th>Jumlah</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayat-tbody">
+                        <tr>
+                            <td colspan="6">Memuat data riwayat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <footer><span id="riwayat-count">0 transaksi</span>
+                    <div id="riwayat-pagination"></div>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="modal-barang">
+        <form id="form-barang" novalidate>
+            <header>
+                <h3 id="modal-barang-title">Tambah Barang</h3><button type="button"
+                    data-close="modal-barang">&times;</button>
+            </header>
+            <input id="barang-id" type="hidden">
+            <label>Nama Barang<input id="barang-nama" placeholder="Contoh: Beras Ramos 5 kg (sak)" maxlength="100"
+                    required></label>
+            <div class="form-row">
+                <label>Stok<input id="barang-stok" type="number" min="0" step="1" placeholder="0" required></label>
+                <label>Harga (Rp)<input id="barang-harga" type="number" min="0" step="1" placeholder="0"
+                        required></label>
+            </div>
+            <p id="barang-error"></p>
+            <footer><button type="button" data-close="modal-barang">Batal</button><button id="btn-save-barang"
+                    type="submit">Simpan</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="modal-riwayat">
+        <form id="form-riwayat" novalidate>
+            <header>
+                <h3 id="modal-riwayat-title">Catat Transaksi</h3><button type="button"
+                    data-close="modal-riwayat">&times;</button>
+            </header>
+            <label>Barang<select id="riwayat-barang" required></select><small id="riwayat-stok-hint"></small></label>
+            <input id="riwayat-tipe-val" type="hidden" value="keluar">
+            <div class="segmented">
+                <button type="button" class="active" data-tipe="keluar">Barang Keluar</button>
+                <button type="button" data-tipe="masuk">Barang Masuk</button>
+            </div>
+            <label>Jumlah<input id="riwayat-jumlah" type="number" min="1" step="1" placeholder="1" required></label>
+            <label>Keterangan (opsional)<input id="riwayat-keterangan" placeholder="Contoh: Pesanan warung Bu Rini"
+                    maxlength="255"></label>
+            <p id="riwayat-error"></p>
+            <footer><button type="button" data-close="modal-riwayat">Batal</button><button id="btn-save-riwayat"
+                    type="submit">Simpan Transaksi</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="modal-export">
+        <header>
+            <h3>Export Data</h3><button type="button" data-close="modal-export">&times;</button>
+        </header>
+        <p>Sumber: <strong id="export-scope-label">Dashboard (Stok &amp; Riwayat)</strong><br><small
+                id="export-note">Data stok dan riwayat akan digabung dalam satu file.</small></p>
+        <div id="export-format-group">
+            <button type="button" class="active" data-format="csv"><strong>CSV</strong><small>Mudah dibuka di
+                    Excel</small></button>
+            <button type="button" data-format="json"><strong>JSON</strong><small>Format data
+                    terstruktur</small></button>
+        </div>
+        <div id="export-range-group">
+            <button type="button" class="active" data-range="today">Hari Ini</button>
+            <button type="button" data-range="7d">7 Hari</button>
+            <button type="button" data-range="30d">30 Hari</button>
+            <button type="button" data-range="all">Semua Data</button>
+        </div>
+        <p id="export-error"></p>
+        <footer><button type="button" data-close="modal-export">Batal</button><button type="button"
+                id="btn-download-export">Unduh File</button></footer>
+    </dialog>
+
+    <dialog id="modal-confirm">
+        <header>
+            <h3 id="confirm-title">Konfirmasi Hapus</h3><button type="button"
+                data-close="modal-confirm">&times;</button>
+        </header>
+        <p id="confirm-message">Yakin ingin menghapus data ini?</p>
+        <p id="confirm-error"></p>
+        <footer>
+            <button type="button" data-close="modal-confirm">Kembali</button>
+            <button type="button" id="btn-confirm-ok">Hapus</button>
+        </footer>
+    </dialog>
+
+    <div id="toast"></div>
+    <script src="/app.js"></script>
+</body>
+
+</html>
