@@ -98,10 +98,6 @@ http://127.0.0.1:5000
 
 8. Untuk menghentikan server, tekan Ctrl ditambah C pada terminal.
 
-## Versi
-
-Version 1.0
-
 ## Penulis
 
-Nama Anda
+anandasp-dev
